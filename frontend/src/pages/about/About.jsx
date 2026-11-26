@@ -59,7 +59,7 @@ const About = () => {
                             target='_blank'
                             rel='noopener noreferrer'
 			>
-                            Jean-Paul De Marie KYOKYA
+                            Jean-Paul KYOKYA
 			</a>
                     </h1>
 		    <em>

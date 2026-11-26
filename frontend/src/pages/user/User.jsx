@@ -273,7 +273,7 @@ const User = () => {
 				    type='submit'
 				    disabled={isProcessing}
 				>
-				    {isProcessing ? 'Processing...' : 'Save changes'}
+				    {isProcessing ? 'Processing...' : 'Update/Refresh'}
 				</button>
 			    </div>
 			</form>
