@@ -117,7 +117,7 @@ export async function preparePage(page, member = false) {
 		],
 	    });
 	}
-	if (path === '/futtech-xi/analyze')
+	if (path === '/ndoto-ai/analyze')
 	    return json({
 		status: 'completed',
 		agents: [
