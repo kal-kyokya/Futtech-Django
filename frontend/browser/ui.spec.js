@@ -7,7 +7,7 @@ const routes = [
     ['/showcase', false],
     ['/showcase/match-analysis', false],
     ['/about', false],
-    ['/futtech-xi', false],
+    ['/ndoto-ai', false],
     ['/home', true],
     ['/videos', true],
     ['/drone-videos', true],
@@ -93,8 +93,8 @@ test('the existing analysis demo renders its result through the configured API',
     page,
 }) => {
     await preparePage(page);
-    await page.goto('/futtech-xi');
-    await page.getByRole('button', { name: 'Analyze with Futtech XI' }).click();
+    await page.goto('/ndoto-ai');
+    await page.getByRole('button', { name: 'Analyze with Ndoto' }).click();
     await expect(
 	page.getByRole('heading', {
 	    name: 'FC Barcelona (curated demonstration profile)',
