@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * 'tokenService.js' creates a secure token storage mechanism
  * 		     that solely uses in-memory (RAM) storage.
