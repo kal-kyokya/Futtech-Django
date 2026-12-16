@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * 'authService.js' bundles authentication related operations under
  * 		    one class and makes the Futtech codebase more elegant.
