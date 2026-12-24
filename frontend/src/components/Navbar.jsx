@@ -1,3 +1,4 @@
+import useMobileMenuDismissal from './useMobileMenuDismissal';
 import { useState, useEffect } from 'react';
 import './navbar.scss';
 import SearchIcon from '@mui/icons-material/Search';
@@ -16,6 +17,10 @@ import tokenService from '../services/tokenService';
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const { menuToggleRef, mobileMenuRef } = useMobileMenuDismissal(
+        isMobileMenuOpen,
+        setIsMobileMenuOpen,
+    );
     const { user, dispatch: userDispatch } = useContext(UserContext);
     const { dispatch: authDispatch } = useContext(AuthContext);
 
@@ -82,8 +87,8 @@ const Navbar = () => {
 			    {/* Add a class for specific hiding */}
 			    <span>Public Showcase</span>
 			</Link>
-			<Link to='/futtech-xi' className='link desktop-nav-item'>
-			    <span>Futtech XI</span>
+			<Link to='/ndoto-ai' className='link desktop-nav-item'>
+			    <span>Ndoto</span>
 			</Link>
 			<Link to='/videos' className='link desktop-nav-item'>
 			    <span>Videos</span>
@@ -102,9 +107,17 @@ const Navbar = () => {
 		    {/* Authenticated utility actions */}
 		    <div className='right'>
 			{/* Hamburger Menu Icon - Visible on mobile via CSS */}
-			<div className='hamburger-menu' onClick={toggleMobileMenu}>
+			<button
+			    type='button'
+			    className='hamburger-menu'
+			    aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+			    aria-expanded={isMobileMenuOpen}
+			    aria-controls='authenticated-mobile-navigation'
+			    ref={menuToggleRef}
+			    onClick={toggleMobileMenu}
+			>
 			    <MenuIcon />
-			</div>
+			</button>
 
 			{/* Hide search and Notification on Mobile */}
 			<SearchIcon className='icon desktop-nav-item' />
@@ -151,7 +164,11 @@ const Navbar = () => {
 	    </div>
 
 	    {/* Mobile Navigation Menu - Conditionally rendered/styled based on isMobileMenuOpen state */}
-	    <div className={`mobile-menu ${isMobileMenuOpen ? 'active' : 'hidden'}`}>
+	    <div
+		id='authenticated-mobile-navigation'
+		ref={mobileMenuRef}
+		className={`mobile-menu ${isMobileMenuOpen ? 'active' : 'hidden'}`}
+	    >
 		<ul>
 		    <li>
 			<a onClick={() => handleNavLinkClick('/showcase')}>
@@ -159,7 +176,7 @@ const Navbar = () => {
 			</a>
 		    </li>
 		    <li>
-			<a onClick={() => handleNavLinkClick('/futtech-xi')}>Futtech XI</a>
+			<a onClick={() => handleNavLinkClick('/ndoto-ai')}>Ndoto</a>
 		    </li>
 		    <li>
 			<a onClick={() => handleNavLinkClick('/videos')}>Videos</a>
@@ -185,4 +202,5 @@ const Navbar = () => {
 	</>
     );
 };
+
 export default Navbar;
