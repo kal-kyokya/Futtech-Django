@@ -10,7 +10,7 @@ const BottomCtaSection = () => (
 	</h2>
 	<a
 	    className='button button--primary'
-	    href='https://www.futtech.kalkyokya.tech/futtech-xi'
+	    href='/ndoto-ai'
 	>
 	    Start Your First Analysis
 	</a>
