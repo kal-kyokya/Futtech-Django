@@ -151,7 +151,7 @@ The login and registration pages display **Sign in with Google** when `VITE_GOOG
 Ndoto is a self-contained, evidence-aware football intelligence demonstration. It uses four explicit, typed agent hand-offs so research facts cannot silently become tactical claims.
 
 ```text
-User → POST /api/ndoto-ai/analyze → Researcher → Tactical Analyst
+User → POST /api/v2/ndoto-ai/analyze → Researcher → Tactical Analyst
                                       └────────────→ Content Strategist → Chief Analyst → Report
 ```
 
@@ -160,7 +160,7 @@ User → POST /api/ndoto-ai/analyze → Researcher → Tactical Analyst
 - **Content Strategist:** turns the supported analysis into three short-form ideas and one serious tactical format.
 - **Chief Analyst:** quality-controls claims by retaining only findings with matching confirmed evidence, then synthesizes the final report.
 
-The API is public for the demo: `POST /api/ndoto-ai/analyze` with `{"query": "Analyze Barcelona's attacking strengths."}`. `GET /healthz` provides a Cloud Run health check. The demo is at `/ndoto-ai`; set `VITE_API_BASE_URL` to the API base URL, including `/api/v2`, when using a separate backend.
+The API is public for the demo: `POST /api/v2/ndoto-ai/analyze` with `{"query": "Analyze Barcelona's attacking strengths."}`. `GET /healthz` provides a Cloud Run health check. The demo is at `/ndoto-ai`; set `VITE_API_BASE_URL` to the API base URL, including `/api/v2`, when using a separate backend.
 
 ### Ndoto conversation
 
@@ -179,18 +179,18 @@ DJANGO_SETTINGS_MODULE=futtech_backend.settings.dev python manage.py runserver
 cd frontend && npm run dev
 ```
 
-Run the focused tests with `cd futtech_backend && DJANGO_SETTINGS_MODULE=futtech_backend.settings.dev python manage.py test futtech_xi`.
+Run the focused tests with `cd futtech_backend && DJANGO_SETTINGS_MODULE=futtech_backend.settings.dev python manage.py test ndoto`.
 
 ### Docker and Cloud Run
 
 ```bash
-docker build -f Dockerfile.futtech-xi -t futtech-xi .
-docker run --rm -p 8080:8080 -e PORT=8080 -e DJANGO_SETTINGS_MODULE=futtech_backend.settings.dev futtech-xi
+docker build -f Dockerfile.ndoto-ai -t ndoto-ai .
+docker run --rm -p 8080:8080 -e PORT=8080 -e DJANGO_SETTINGS_MODULE=futtech_backend.settings.dev ndoto-ai
 
-gcloud run deploy futtech-xi --source . --region=YOUR_REGION --project=YOUR_PROJECT --allow-unauthenticated --port=8080
+gcloud run deploy ndoto-ai --source . --region=YOUR_REGION --project=YOUR_PROJECT --allow-unauthenticated --port=8080
 ```
 
-Use a production settings module and set the existing Django configuration in Cloud Run before a production deployment. The deployed service URL is `https://YOUR_FUTTECH_XI_SERVICE_URL`. This implementation intentionally uses no live provider or LLM key: it is a deterministic curated demonstration, not a source for current scores, injuries, standings, or player statitics.
+Use a production settings module and set the existing Django configuration in Cloud Run before a production deployment. The deployed service URL is `https://YOUR_NDOTO_SERVICE_URL`. This implementation intentionally uses no live provider or LLM key: it is a deterministic curated demonstration, not a source for current scores, injuries, standings, or player statitics.
 Future improvements: connect a licensed football data provider and an approved JarvisCore LLM runner while preserving the same typed contracts and Chief Analyst evidence gate.
 
 ## 📈 **Extra Information**
