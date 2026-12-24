@@ -11,6 +11,7 @@ import {
 } from 'react-router-dom';
 import AuthService from './services/authService';
 import PrivateRoute from './components/privateRoute/PrivateRoute';
+import PageLoading from './components/PageLoading';
 import RouteError from './components/routeError/RouteError';
 const About = lazy(() => import('./pages/about/About'));
 
@@ -24,7 +25,7 @@ const Playlists = lazy(() => import('./pages/playlists/Playlists'));
 const Pricing = lazy(() => import('./pages/pricing/Pricing'));
 const Showcase = lazy(() => import('./pages/showcase/Showcase'));
 const ShowcaseVideo = lazy(() => import('./pages/showcaseVideo/ShowcaseVideo'));
-const FuttechXI = lazy(() => import('./pages/futtechXI/FuttechXI'));
+const Ndoto = lazy(() => import('./pages/ndoto/Ndoto'));
 
 const RootLayout = () => (
     <div className='app-shell'>
@@ -59,7 +60,7 @@ const App = () => {
 
     const renderPublic = (component) => {
 	if (!authReady) {
-	    return <div className='auth-loading'>Loading...</div>;
+	    return <PageLoading />;
 	}
 
 	return AuthService.isAuthenticated() ? <Home /> : component;
@@ -67,7 +68,7 @@ const App = () => {
 
     const renderLanding = () => {
 	if (!authReady) {
-	    return <div className='auth-loading'>Loading...</div>;
+	    return <PageLoading />;
 	}
 
 	return AuthService.isAuthenticated() ? (
@@ -88,7 +89,7 @@ const App = () => {
 		<Route path='showcase' element={<Showcase />} />
 		<Route path='showcase/:slug' element={<ShowcaseVideo />} />
 		<Route path='about' element={<About />} />
-		<Route path='futtech-xi' element={<FuttechXI />} />
+		<Route path='ndoto-ai' element={<Ndoto />} />
 		<Route
 		    path='home'
 		    element={
@@ -177,13 +178,7 @@ const App = () => {
     return (
 	<RouteError>
 	    <BrowserRouter>
-		<Suspense
-		    fallback={
-			<div className='auth-loading' role='status'>
-			    Loading page…
-			</div>
-		    }
-		>
+		<Suspense fallback={<PageLoading />}>
 		    {routes}
 		</Suspense>
 	    </BrowserRouter>
