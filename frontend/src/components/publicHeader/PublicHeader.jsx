@@ -1,9 +1,14 @@
+import useMobileMenuDismissal from '../useMobileMenuDismissal';
 import './publicHeader.scss';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 
 const PublicHeader = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const { menuToggleRef, mobileMenuRef } = useMobileMenuDismissal(
+	isMobileMenuOpen,
+	setIsMobileMenuOpen,
+    );
 
     const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
