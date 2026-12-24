@@ -1,33 +1,77 @@
-.xi-page {
+.ndoto-page {
     min-height: 100vh;
     padding: 48px 20px;
     background: linear-gradient(180deg, #0d1c23 0%, #122731 45%, #0d1c23 100%);
     color: #eff9ef;
     font-family: Arial, sans-serif;
 }
-.xi-card {
+.ndoto-card {
     max-width: 920px;
     margin: auto;
 }
-.xi-eyebrow {
+.ndoto-eyebrow {
     color: #7fd1ff;
     font-size: .75rem;
     font-weight: bold;
     letter-spacing: .11em;
 }
-.xi-page h1 {
+.ndoto-page h1 {
     font-size: clamp(2rem, 6vw, 4rem);
     margin: 8px 0;
 }
-.xi-page p {
+.ndoto-page p {
     line-height: 1.55;
 }
-.xi-page form {
+.ndoto-overview {
+    margin-top: 24px;
+}
+
+.ndoto-modes {
+    display: grid;
+    gap: 8px;
+    min-inline-size: 0;
+    margin-block: 24px 16px;
+    padding: 12px;
+    border: 1px solid #53715c;
+    border-radius: 8px;
+}
+
+.ndoto-modes label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.ndoto-conversation {
+    display: grid;
+    gap: 10px;
+}
+
+.ndoto-message {
+    border-radius: 8px;
+    padding: 12px;
+    background: #0d1c23;
+    overflow-wrap: anywhere;
+}
+
+.ndoto-message p {
+    white-space: pre-wrap;
+}
+
+.ndoto-message a {
+    color: #7fd1ff;
+}
+
+.ndoto-overview button {
+    margin-top: 12px;
+}
+
+.ndoto-page form {
     margin-top: 28px;
     display: grid;
     gap: 10px;
 }
-.xi-page textarea {
+.ndoto-page textarea {
     min-height: 100px;
     padding: 12px;
     border-radius: 8px;
@@ -35,7 +79,7 @@
     font: inherit;
     color: lightslategrey;
 }
-.xi-page button {
+.ndoto-page button {
     width: fit-content;
     padding: 12px 20px;
     border: 0;
@@ -45,48 +89,48 @@
     font-weight: bold;
     cursor: pointer;
 }
-.xi-page button:disabled {
+.ndoto-page button:disabled {
     opacity: .7;
 }
-.xi-report {
+.ndoto-report {
     margin-top: 30px;
     padding: 24px;
     background: repeating-linear-gradient(45deg, black, transparent 27px);
     border-radius: 12px;
 }
-.xi-head {
+.ndoto-head {
     display:flex;
     justify-content:space-between;
     gap:20px;
     align-items:center;
 }
-.xi-head strong {
+.ndoto-head strong {
     background: #00a3ff;
     color: #001019;
     border-radius:999px;
     padding:9px 12px;
     white-space:nowrap;
 }
-.xi-ideas {
+.ndoto-ideas {
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
     gap:12px;
 }
-.xi-ideas article {
+.ndoto-ideas article {
     background: #0D1C23;
     padding: 14px;
     border-radius: 8px;
 }
-.xi-ideas h4 {
+.ndoto-ideas h4 {
     margin:6px 0;
 }
-.xi-ideas small {
+.ndoto-ideas small {
     color:#7fd1ff;
     text-transform:uppercase;
 }
-.xi-status {
+.ndoto-status {
     color:#bcd9c0;
 }
-.xi-error {
+.ndoto-error {
     color:#ffaaa5;
 }
