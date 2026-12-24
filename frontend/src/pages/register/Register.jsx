@@ -1,3 +1,4 @@
+import useMobileMenuDismissal from '../../components/useMobileMenuDismissal';
 import './register.scss';
 import { Link, useNavigate } from 'react-router-dom';
 import { normalizeError } from '../../services/apiClient';
@@ -13,7 +14,7 @@ import {
 import HeroSection from '../../components/landing/HeroSection';
 import ServicesSection from '../../components/landing/ServicesSection';
 import AboutValueSection from '../../components/landing/AboutValueSection';
-import DifferentiationSection from '../../components/landing/DifferentiationSection';
+import NdotoVisionSection from '../../components/landing/NdotoVisionSection';
 import BottomCtaSection from '../../components/landing/BottomCtaSection';
 import GoogleSignInButton from '../../components/auth/GoogleSignInButton';
 
@@ -23,6 +24,10 @@ const Register = () => {
     const [password, setPassword] = useState('');
     const [passwordConfirm, setPasswordConfirm] = useState('');
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const { menuToggleRef, mobileMenuRef } = useMobileMenuDismissal(
+        isMobileMenuOpen,
+        setIsMobileMenuOpen,
+    );
 
     const {
 	dispatch,
@@ -174,7 +179,8 @@ const Register = () => {
 				: 'Open navigation menu'
 			}
 			aria-expanded={isMobileMenuOpen}
-			aria-controls='register-header-navigation'
+			aria-controls='register-navigation'
+			ref={menuToggleRef}
 			onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
 		    >
 			<span />
@@ -184,6 +190,7 @@ const Register = () => {
 
 		    <div
 			id='register-navigation'
+			ref={mobileMenuRef}
 			className={`topActions ${isMobileMenuOpen ? 'active' : ''}`}
 		    >
 			<Link
@@ -194,11 +201,11 @@ const Register = () => {
 			    <span>Public Showcase</span>
 			</Link>
 			<Link
-			    to='/futtech-xi'
+			    to='/ndoto-ai'
 			    className='button button--secondary'
 			    onClick={closeMobileMenu}
 			>
-			    <span>Futtech XI</span>
+			    <span>Ndoto</span>
 			</Link>
 			<Link
 			    to='/about'
@@ -207,10 +214,8 @@ const Register = () => {
 			>
 			    <span>About</span>
 			</Link>
-			<Link to='/login' className='link'>
-			    <button className='logIn'>
-				<span>Log In</span>
-			    </button>
+			<Link to='/login' className='button logIn' onClick={closeMobileMenu}>
+			    <span>Log In</span>
 			</Link>
 		    </div>
 		</div>
@@ -219,8 +224,6 @@ const Register = () => {
 	    <main className='registerMain' id='main-content' tabIndex={-1}>
 		<HeroSection />
 		<AboutValueSection />
-		<ServicesSection />
-		<DifferentiationSection />
 
 		<section
 		    className='landingSection conversionSection'
@@ -236,6 +239,16 @@ const Register = () => {
 
 		    {!registrationError?.fields && registrationError?.message && (
 			<div className='userPrompt'>{registrationError.message}</div>
+		    )}
+
+		    <GoogleSignInButton
+			onSuccess={handleGoogleSuccess}
+			onError={handleGoogleError}
+			disabled={isFetching}
+			text='signup_with'
+		    />
+		    {import.meta.env.VITE_GOOGLE_OAUTH_CLIENT_ID && (
+			    <div className='authDivider'>or</div>
 		    )}
 
 		    {email ? (
@@ -295,17 +308,10 @@ const Register = () => {
 			    </button>
 			</div>
 		    )}
-
-		    <div className='authDivider'>or</div>
-
-		    <GoogleSignInButton
-			onSuccess={handleGoogleSuccess}
-			onError={handleGoogleError}
-			disabled={isFetching}
-			text='signup_with'
-		    />
 		</section>
 
+		<NdotoVisionSection />
+		<ServicesSection />
 		<BottomCtaSection />
 	    </main>
 	</div>
