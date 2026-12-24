@@ -1,3 +1,4 @@
+import useMobileMenuDismissal from '../../components/useMobileMenuDismissal';
 import './login.scss';
 import { useState, useContext, useEffect } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
@@ -35,6 +36,10 @@ const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const { menuToggleRef, mobileMenuRef } = useMobileMenuDismissal(
+        isMobileMenuOpen,
+        setIsMobileMenuOpen,
+    );
 
     const {
 	dispatch: authDispatch,
@@ -174,7 +179,8 @@ const Login = () => {
 				: 'Open navigation menu'
 			}
 			aria-expanded={isMobileMenuOpen}
-			aria-controls='login-header-navigation'
+			aria-controls='login-navigation'
+			ref={menuToggleRef}
 			onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
 		    >
 			<span />
@@ -184,6 +190,7 @@ const Login = () => {
 
 		    <div
 			id='login-navigation'
+			ref={mobileMenuRef}
 			className={`topActions ${isMobileMenuOpen ? 'active' : ''}`}
 		    >
 			<Link to='/showcase' className='link' onClick={closeMobileMenu}>
@@ -191,9 +198,9 @@ const Login = () => {
 				<span>Public Showcase</span>
 			    </button>
 			</Link>
-			<Link to='/futtech-xi' className='link' onClick={closeMobileMenu}>
+			<Link to='/ndoto-ai' className='link' onClick={closeMobileMenu}>
 			    <button className='button--secondary'>
-				<span>Futtech XI</span>
+				<span>Ndoto</span>
 			    </button>
 			</Link>
 			<Link
