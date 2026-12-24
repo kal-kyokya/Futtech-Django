@@ -160,8 +160,14 @@
  	}
     }
     
+    .ndotoVision {
+        p {
+            color: rgba(255, 255, 255, 0.82);
+            margin-bottom: $space-3;
+        }
+    }
+
     .aboutValue p,
-    .differentiationSection li,
     .serviceCard p,
     .conversionSection p {
 	color: rgba(255, 255, 255, 0.82);
@@ -193,11 +199,6 @@
 	    margin: 0.5rem 0;
 	    font-size: 1.03rem;
 	}
-    }
-    .differentiationSection ul {
-	padding-left: 1.2rem;
-	display: grid;
-	gap: 0.7rem;
     }
     
     .conversionSection {
@@ -251,7 +252,7 @@
     }
 }
 
-// Use the authenticated navbar's 767px mobile breakpoint and active-menu transition.
+// Match the authenticated navbar’s mobile breakpoint.
 @media (max-width: 767px) {
     .register {
 	.top {
@@ -308,7 +309,7 @@
 	    }
 	}
 
-	.topActions {
+	.top .topActions {
 	    position: absolute;
 	    top: 100%;
 	    left: 0;
@@ -320,14 +321,10 @@
 	    flex-direction: column;
 	    align-items: stretch;
 	    gap: 0.75rem;
-	    transform: translateX(100%);
 	    visibility: hidden;
-	    transition: transform 0.3s ease-in-out, visibility 0s linear 0.3s;
 
 	    &.active {
-		transform: translateX(0);
 		visibility: visible;
-		transition-delay: 0s;
 	    }
 
 	    .button,
@@ -394,9 +391,15 @@
 	}
     }
 
-    .googleSignIn,
-    .googleSignIn > div {
+    .googleSignIn {
 	width: 100%;
+	max-width: 400px;
+	margin-inline: auto;
+    }
+
+    .googleSignIn > div {
+	display: grid;
+	justify-items: center;
     }
 
     .googleSignIn--disabled {
