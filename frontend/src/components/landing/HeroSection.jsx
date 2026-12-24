@@ -22,18 +22,18 @@ const HeroSection = () => (
 
 	    <div className='heroSection__actions'>
 		<a
-		    className='button button--primary'
-		    href='https://www.futtech.kalkyokya.tech/futtech-xi'
-		>
-		    Chat with Ndoto, your AI football-focused agent.
-		</a>
-		<a
 		    className='button button--secondary'
 		    href='https://www.futtech.kalkyokya.tech/showcase'
 		    target='_blank'
 		    rel='noopener noreferrer'
 		>
 		    View Sample Videos
+		</a>
+		<a
+		    className='button button--primary'
+		    href='/ndoto-ai'
+		>
+		    Try the Ndoto demo
 		</a>
 	    </div>
 	</div>
