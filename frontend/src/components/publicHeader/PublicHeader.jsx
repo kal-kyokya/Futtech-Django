@@ -6,8 +6,8 @@ import { useState } from 'react';
 const PublicHeader = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const { menuToggleRef, mobileMenuRef } = useMobileMenuDismissal(
-	isMobileMenuOpen,
-	setIsMobileMenuOpen,
+        isMobileMenuOpen,
+        setIsMobileMenuOpen,
     );
 
     const closeMobileMenu = () => setIsMobileMenuOpen(false);
@@ -27,6 +27,7 @@ const PublicHeader = () => {
 		}
 		aria-expanded={isMobileMenuOpen}
 		aria-controls='public-header-navigation'
+		ref={menuToggleRef}
 		onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
 	    >
 		<span />
@@ -36,6 +37,7 @@ const PublicHeader = () => {
 
 	    <nav
 		id='public-header-navigation'
+		ref={mobileMenuRef}
 		className={`publicHeader__nav ${isMobileMenuOpen ? 'active' : ''}`}
 	    >
 		<Link
@@ -46,11 +48,11 @@ const PublicHeader = () => {
 		    <span>Showcase</span>
 		</Link>
 		<Link
-		    to='/futtech-xi'
+		    to='/ndoto-ai'
 		    className='button button--secondary'
 		    onClick={closeMobileMenu}
 		>
-		    <span>Futtech XI</span>
+		    <span>Ndoto</span>
 		</Link>
 		<Link
 		    to='/about'
