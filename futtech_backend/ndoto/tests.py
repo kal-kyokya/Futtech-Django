@@ -69,3 +69,56 @@ class NdotoTests(SimpleTestCase):
 
         with self.assertRaises(WorkflowError):
             NdotoOrchestrator(researcher=Broken()).analyze("Analyze Barcelona")
+
+
+class NdotoConversationTests(SimpleTestCase):
+    endpoint = "/api/v2/ndoto-ai/conversation"
+
+    def test_chat_uses_jarviscore_and_keeps_follow_up_context(self):
+        from unittest.mock import AsyncMock, patch
+
+        model = AsyncMock()
+        model.generate.return_value = {"content": "Time your run for the passer's touch."}
+        messages = [
+            {"role": "user", "content": "How do I attack space behind the line?"},
+            {"role": "assistant", "content": "Start with a curved run."},
+            {"role": "user", "content": "When should I accelerate?"},
+        ]
+        with patch("ndoto.ndoto.UnifiedLLMClient", return_value=model):
+            response = APIClient().post(self.endpoint, {"mode": "chat", "messages": messages}, format="json")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("passer's touch", response.data["answer"])
+        self.assertEqual(model.generate.await_args.kwargs["messages"][1:], messages)
+
+    def test_research_checks_all_handoffs_and_returns_source_links(self):
+        from unittest.mock import AsyncMock, MagicMock, patch
+
+        model = AsyncMock()
+        model.generate.side_effect = [
+            {"content": output}
+            for output in ("Barcelona pressing", "tactical findings", "video treatment", "checked report")
+        ]
+        search = MagicMock()
+        search.return_value.__aenter__.return_value.search = AsyncMock(return_value=[{
+            "title": "Match report", "url": "https://example.com/match", "snippet": "pressing evidence",
+        }])
+        messages = [{"role": "user", "content": "How did Barcelona press in that match?"}]
+        with (
+            patch("ndoto.ndoto.UnifiedLLMClient", return_value=model),
+            patch("ndoto.ndoto.InternetSearch", search),
+        ):
+            response = APIClient().post(self.endpoint, {"mode": "research", "messages": messages}, format="json")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["answer"], "checked report")
+        self.assertEqual(response.data["sources"], [{"title": "Match report", "url": "https://example.com/match"}])
+        calls = model.generate.await_args_list
+        self.assertIn("pressing evidence", calls[1].kwargs["messages"][-1]["content"])
+        self.assertIn("tactical findings", calls[2].kwargs["messages"][-1]["content"])
+        self.assertIn("video treatment", calls[3].kwargs["messages"][-1]["content"])
+
+    def test_rejects_history_ending_in_an_assistant_message(self):
+        data = {"mode": "chat", "messages": [
+            {"role": "user", "content": "What is a curved run?"},
+            {"role": "assistant", "content": "What position do you play?"},
+        ]}
+        self.assertEqual(APIClient().post(self.endpoint, data, format="json").status_code, 400)
