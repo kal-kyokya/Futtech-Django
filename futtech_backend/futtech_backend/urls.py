@@ -28,11 +28,11 @@ from django.conf.urls.static import static
 # as well as endpoints are added.
 ###
 
-from futtech_xi.views import healthz
+from ndoto.views import healthz
 
 urlpatterns = [
     path('healthz', healthz, name='healthz'),
-    path('api/v2/futtech-xi/', include('futtech_xi.urls')),
+    path('api/v2/futtech-xi/', include('ndoto.urls')),
     path('admin/', admin.site.urls),
     path('stripe/', include(
         'djstripe.urls',
