@@ -1,5 +1,5 @@
 """
-Fast, isolated settings for Futtech XI's deterministic test suite.
+Fast, isolated settings for Ndoto's deterministic test suite.
 """
 from .dev import *
 
