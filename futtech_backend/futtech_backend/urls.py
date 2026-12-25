@@ -32,7 +32,7 @@ from ndoto.views import healthz
 
 urlpatterns = [
     path('healthz', healthz, name='healthz'),
-    path('api/v2/futtech-xi/', include('ndoto.urls')),
+    path('api/v2/ndoto-ai/', include('ndoto.urls')),
     path('admin/', admin.site.urls),
     path('stripe/', include(
         'djstripe.urls',
