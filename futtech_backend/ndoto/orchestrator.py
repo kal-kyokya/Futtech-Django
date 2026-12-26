@@ -8,7 +8,7 @@ logger = logging.getLogger(__name__)
 class WorkflowError(Exception): pass
 
 
-class FuttechXIOrchestrator:
+class NdotoOrchestrator:
     agent_names = ["researcher", "tactician", "content-strategist", "chief-analyst"]
 
     def __init__(self, timeout_seconds=8, researcher=None, tactician=None, strategist=None, chief=None):
@@ -23,10 +23,10 @@ class FuttechXIOrchestrator:
             future = pool.submit(agent.run, *args)
             try: return future.result(timeout=self.timeout_seconds)
             except TimeoutError as exc:
-                logger.warning("Futtech XI agent timed out: %s", agent.name)
+                logger.warning("Ndoto agent timed out: %s", agent.name)
                 raise WorkflowError("Analysis coud not be completed in time.") from exc
             except Exception as exc:
-                logger.warning("Futtech XI agent failed: %s", agent.name)
+                logger.warning("Ndoto agent failed: %s", agent.name)
                 raise WorkflowError("Analysis coud not be completed safely.") from exc
 
     def analyze(self, query):
