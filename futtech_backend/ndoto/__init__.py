@@ -1,3 +1,3 @@
 """
-Futtech XI evidence-aware football intelligence workflow
+Ndoto evidence-aware football intelligence workflow
 """
