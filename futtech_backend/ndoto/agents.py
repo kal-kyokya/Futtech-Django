@@ -19,7 +19,7 @@ CURATED_TEAMS = {
             "The curated profile describes midfield rotations that create central passing options.",
             "The curated profile notes that losing the ball with full-backs advanced can expose transition space.",
         ],
-        "source": "Futtech XI curated demonstration dataset v1 (not live match data)",
+        "source": "Ndoto curated demonstration dataset v1 (not live match data)",
     },
 }
 
