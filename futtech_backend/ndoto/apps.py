@@ -1,6 +1,6 @@
 from django.apps import AppConfig
 
 
-class FuttechXIConfig(AppConfig):
+class NdotoConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
-    name = 'futtech_xi'
+    name = 'ndoto'
