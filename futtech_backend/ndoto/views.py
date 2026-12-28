@@ -3,7 +3,7 @@ from rest_framework import serializers, status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
-from .orchestrator import FuttechXIOrchestrator, WorkflowError
+from .orchestrator import NdotoOrchestrator, WorkflowError
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +18,7 @@ class AnalyzeRequestSerializer(serializers.Serializer):
 def healthz(request):
     return Response({
         "status": "ok",
-        "service": "futtech-xi"
+        "service": "ndoto-ai"
     })
 
 
@@ -36,9 +36,9 @@ def analyze(request):
         )
 
     try:
-        return Response(FuttechXIOrchestrator().analyze(serializer.validated_data["query"]))
+        return Response(NdotoOrchestrator().analyze(serializer.validated_data["query"]))
     except WorkflowError as exc:
-        logger.warning("Futtech XI workflow unavailable: %s", exc)
+        logger.warning("Ndoto workflow unavailable: %s", exc)
         return Response(
             {
                 "status": "unavailable",
