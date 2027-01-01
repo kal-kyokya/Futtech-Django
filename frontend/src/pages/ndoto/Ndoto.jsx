@@ -1,4 +1,5 @@
 import './ndoto.scss';
+import Message from './Message';
 import { useState } from 'react';
 import PublicHeader from '../../components/publicHeader/PublicHeader';
 
@@ -82,22 +83,7 @@ export default function Ndoto() {
             </fieldset>
 
             <div className='ndoto-conversation' role='log' aria-label='Conversation with Ndoto'>
-                {messages.map(({ role, content, sources }, index) => (
-                    <article key={index} className='ndoto-message'>
-                        <strong>{role === 'user' ? 'You' : 'Ndoto'}</strong>
-                        <p>{content}</p>
-                        {!!sources?.length && (
-                            <>
-                                <strong>Research sources</strong>
-                                <ul>
-                                    {sources.map(({ url, title }) => (
-                                        <li key={url}><a href={url} target='_blank' rel='noreferrer'>{title}</a></li>
-                                    ))}
-                                </ul>
-                            </>
-                        )}
-                    </article>
-                ))}
+                {messages.map((message, index) => <Message key={index} {...message} />)}
             </div>
 
             <form onSubmit={submit}>

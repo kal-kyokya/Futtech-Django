@@ -1,0 +1,77 @@
+.ndoto-page .ndoto-conversation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    max-width: 760px;
+    margin-inline: auto;
+
+    &:not(:empty) { margin-block: 36px; }
+    .ndoto-message {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        line-height: 1.65;
+        font-size: 1rem;
+    }
+    .ndoto-question {
+        justify-self: end;
+        max-width: 80%;
+        box-sizing: border-box;
+        padding: 12px 19px;
+        border-radius: 22px 22px 6px 22px;
+        background: #193e53;
+        border: 1px solid #28546b;
+        color: #eff9ef;
+        white-space: pre-wrap;
+    }
+    .ndoto-answer {
+        background: transparent;
+        padding: 0;
+        color: #dce9ec;
+    }
+    .ndoto-author {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        color: #eff9ef;
+        margin-bottom: 12px;
+    }
+    .ndoto-prose, .ndoto-sources { margin-left: 42px; }
+    .ndoto-prose {
+        p, ul, ol, blockquote, pre { margin: .85em 0; line-height: inherit; white-space: normal; }
+        h2, h3, h4, h5, h6 {
+            font-size: 1.12em;
+            line-height: 1.35;
+            margin: 1.5em 0 .55em;
+            color: #eff9ef;
+        }
+        h2 { font-size: 1.32em; }
+        strong { color: #eff9ef; }
+        ul, ol { padding-left: 1.55em; }
+        ul { list-style: disc; }
+        ol { list-style: decimal; }
+        li { margin: .45em 0; padding-left: .25em; }
+        li::marker { color: #7fd1ff; font-weight: bold; }
+        blockquote { border-left: 3px solid #00a3ff; padding-left: 1em; color: #bcd9c0; }
+        hr { border: 0; border-top: 1px solid #34515e; margin: 1.5em 0; }
+        code, pre { background: #0d1c23; border-radius: 6px; padding: .15em .35em; }
+        pre { white-space: pre; overflow-x: auto; padding: 1em; }
+        .ndoto-table { overflow-x: auto; }
+        table { border-collapse: collapse; width: 100%; overflow-wrap: normal; }
+        th, td { padding: .6em .8em; text-align: left; border-bottom: 1px solid #34515e; }
+        th { background: #193e53; }
+        > :first-child { margin-top: 0; }
+        > :last-child { margin-bottom: 0; }
+    }
+    a { color: #7fd1ff; text-decoration: underline; text-underline-offset: 3px; }
+    .ndoto-sources {
+        margin-top: 16px;
+        font-size: .9rem;
+        summary { cursor: pointer; color: #7fd1ff; width: fit-content; }
+        ol { padding-left: 1.5em; }
+    }
+    @media (max-width: 600px) {
+        .ndoto-question { max-width: 90%; }
+        .ndoto-prose, .ndoto-sources { margin-left: 0; }
+    }
+}
