@@ -5,7 +5,11 @@
     max-width: 760px;
     margin-inline: auto;
 
-    &:not(:empty) { margin-block: 36px; }
+    &:not(:empty) {
+	margin-block: 36px;
+	background: black;
+	padding: 0.27rem;
+    }
     .ndoto-message {
         min-width: 0;
         overflow-wrap: anywhere;
