@@ -54,14 +54,19 @@ class NdotoAgent(Agent):
 
 
 class Researcher(NdotoAgent):
-    async def execute_task(self, task):
-        messages = task["params"]["messages"]
+    async def prepare(self, messages):
         query = await self.generate(
             "Return just a short web search query for verifiable football evidence "
-            "needed to answer the conversation. Return exactly SKIP for off-topic "
-            "requests or when general football principles suffice. Exclude personal details.",
+            "needed to answer the conversation. If general principles suffice, instead "
+            "start with REPORT: and write a concise coaching report with tactical findings, practical cues, video ideas and limitations. Label examples as hypothetical. Redirect unrelated requests using REPORT: too. Exclude personal details from searches.",
             messages,
         )
+        if query.startswith("REPORT:") and query[7:].strip():
+            return query[7:].strip()
+        self.query = query
+
+    async def execute_task(self, task):
+        query = self.query
         evidence = []
         if query.upper() != "SKIP":
             async with InternetSearch(search_timeout_seconds=10, grounded_timeout_seconds=15) as search:
@@ -79,6 +84,11 @@ class Researcher(NdotoAgent):
 
 
 async def respond(messages, mode, *, model=None):
+    async with asyncio.timeout(75):
+        return await _respond(messages, mode, model=model)
+
+
+async def _respond(messages, mode, *, model):
     model = model or UnifiedLLMClient()
     if mode == "chat":
         agents = [
@@ -101,6 +111,9 @@ async def respond(messages, mode, *, model=None):
                        "practical implications, video ideas and limitations. Cite supplied source "
                        "titles where used. If unrelated to football technique or tactics, redirect.", model),
         ]
+        report = await agents[0].prepare(messages)
+        if report:
+            return {"answer": report, "sources": []}
         dependencies = [[], ["research"], ["research", "tactics"], ["research", "tactics", "content"]]
 
     mesh = Mesh(config={"p2p_enabled": False})
@@ -113,8 +126,7 @@ async def respond(messages, mode, *, model=None):
     ]
     try:
         await mesh.start()
-        async with asyncio.timeout(75):
-            results = await mesh.workflow(f"ndoto-{uuid4().hex}", steps, timeout_per_step=35)
+        results = await mesh.workflow(f"ndoto-{uuid4().hex}", steps, timeout_per_step=35)
     finally:
         await mesh.stop()
 
